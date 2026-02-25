@@ -42,3 +42,4 @@ node_modules/
 
 # CI logs
 Build/ci.log
+.vercel

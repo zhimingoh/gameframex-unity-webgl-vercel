@@ -7,8 +7,8 @@
       "use": "@vercel/static"
     }
   ],
-  "routes": [
-    { "src": "/(.*)", "dest": "/Build/WebGL/index.html" }
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/Build/WebGL/index.html" }
   ],
   "headers": [
     {
