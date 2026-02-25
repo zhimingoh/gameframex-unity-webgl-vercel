@@ -35,11 +35,6 @@ jobs:
         with:
           lfs: true
 
-      - name: Prepare CI Build Script
-        run: |
-          mkdir -p Assets/Editor/CI
-          cp scripts/ci/BuildWebGL.cs Assets/Editor/CI/BuildWebGL.cs
-
       - name: Unity Build (WebGL)
         uses: game-ci/unity-builder@v4
         env:
@@ -54,10 +49,11 @@ jobs:
           CDN_BASE_URL: ${{ env.CDN_BASE_URL }}
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: ${{ env.BUILD_TARGET }}
           buildMethod: ${{ env.BUILD_METHOD }}
-          buildTarget: ${{ env.BUILD_TARGET }}
-          buildPath: ${{ env.BUILD_PATH }}
           buildName: ${{ env.BUILD_NAME }}
+          buildsPath: ${{ env.BUILD_PATH }}
+          allowDirtyBuild: true
 
       - name: Upload WebGL Artifact
         uses: actions/upload-artifact@v4

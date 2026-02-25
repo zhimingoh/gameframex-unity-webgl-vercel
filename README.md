@@ -32,9 +32,9 @@
 ## 步骤一：本地准备（Unity 项目设置）
 1. 在 Unity 2019.4.40f1 中打开项目，确认可手动构建 WebGL。
 2. 确认 WebGL 构建输出目录为 `Build/WebGL`。
-3. 将构建入口脚本放到 Unity 可识别的 Editor 目录：
-   - CI 会在构建前自动把 `scripts/ci/BuildWebGL.cs` 复制到 `Assets/Editor/CI/BuildWebGL.cs`。
-   - 本地构建时也建议放在 `Assets/Editor/CI/BuildWebGL.cs`。
+3. 构建入口脚本需放在 Unity 可识别的 Editor 目录：
+   - 已提供：`Assets/Editor/CI/BuildWebGL.cs`
+   - 可选保留：`scripts/ci/BuildWebGL.cs`（用于文档/备份）
 4. 可选：HybridCLR
    - 如果项目使用 HybridCLR，请确认已有可调用的静态方法，例如 `HybridCLR.Editor.Commands.PrebuildCommand.GenerateAll`。
    - 如果你项目的方法名不同，请在工作流中修改 `HYBRIDCLR_METHOD`。
